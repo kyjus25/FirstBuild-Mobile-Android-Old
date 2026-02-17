@@ -4,6 +4,7 @@ package com.firstbuild.androidapp.paragon;
 import android.app.Activity;
 import android.app.Fragment;
 import android.os.Bundle;
+import android.support.v7.widget.DefaultItemAnimator;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.util.Log;
@@ -17,8 +18,6 @@ import com.firstbuild.androidapp.paragon.datamodel.BuiltInRecipeSettingsInfo;
 import com.firstbuild.androidapp.paragon.helper.SelectModeAdapter;
 
 import java.util.ArrayList;
-
-import jp.wasabeef.recyclerview.animators.SlideInUpAnimator;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -80,7 +79,7 @@ public class SelectModeFragment extends Fragment implements SelectModeAdapter.Cl
         selectModeAdapter = new SelectModeAdapter(getActivity());
         selectModeAdapter.setClickListener(this);
 
-        SlideInUpAnimator animator = new SlideInUpAnimator();
+        DefaultItemAnimator animator = new DefaultItemAnimator();
         animator.setRemoveDuration(100);
         animator.setAddDuration(200);
         listMode.setItemAnimator(animator);
